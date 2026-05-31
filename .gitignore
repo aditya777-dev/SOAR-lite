@@ -26,11 +26,13 @@ htmlcov/
 .idea/
 *.swp
 
-# Reports
+# Reports (exclude generated reports but keep sample logs and requirements)
 *.json
 *.txt
 !requirements.txt
 !.env.example
+!tests/sample_logs/*.json
+!tests/sample_logs/*.txt
 
 # OS
 .DS_Store
