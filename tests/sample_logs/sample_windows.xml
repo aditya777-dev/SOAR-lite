@@ -1,0 +1,56 @@
+<Events>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <Provider Name="Microsoft-Windows-Security-Auditing" Guid="{54849625-5478-4994-A5BA-3E3B0328C30D}"/>
+    <EventID>4625</EventID>
+    <Version>0</Version>
+    <Level>0</Level>
+    <Task>12544</Task>
+    <TimeCreated SystemTime="2023-10-10T13:55:36.000000000Z"/>
+    <EventRecordID>1001</EventRecordID>
+    <Computer>WORKSTATION01</Computer>
+    <Channel>Security</Channel>
+  </System>
+  <EventData>
+    <Data Name="SubjectUserSid">S-1-0-0</Data>
+    <Data Name="SubjectUserName">-</Data>
+    <Data Name="TargetUserName">Administrator</Data>
+    <Data Name="WorkstationName">ATTACKER-PC</Data>
+    <Data Name="IpAddress">45.33.32.156</Data>
+    <Data Name="IpPort">55123</Data>
+    <Data Name="LogonType">3</Data>
+    <Data Name="FailureReason">Unknown user name or bad password.</Data>
+  </EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <Provider Name="Microsoft-Windows-Security-Auditing"/>
+    <EventID>4688</EventID>
+    <Level>0</Level>
+    <TimeCreated SystemTime="2023-10-10T14:00:00.000000000Z"/>
+    <Computer>WORKSTATION01</Computer>
+    <Channel>Security</Channel>
+  </System>
+  <EventData>
+    <Data Name="SubjectUserName">SYSTEM</Data>
+    <Data Name="NewProcessName">C:\Windows\System32\cmd.exe</Data>
+    <Data Name="CommandLine">cmd.exe /c powershell -enc BASE64ENCODEDPAYLOAD</Data>
+    <Data Name="ParentProcessName">C:\Windows\System32\services.exe</Data>
+  </EventData>
+</Event>
+<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <System>
+    <Provider Name="Microsoft-Windows-Security-Auditing"/>
+    <EventID>4720</EventID>
+    <Level>0</Level>
+    <TimeCreated SystemTime="2023-10-10T14:05:00.000000000Z"/>
+    <Computer>DC01</Computer>
+    <Channel>Security</Channel>
+  </System>
+  <EventData>
+    <Data Name="SubjectUserName">admin</Data>
+    <Data Name="TargetUserName">backdoor_user</Data>
+    <Data Name="SamAccountName">backdoor_user</Data>
+  </EventData>
+</Event>
+</Events>

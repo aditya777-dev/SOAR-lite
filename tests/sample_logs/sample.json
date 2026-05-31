@@ -1,0 +1,6 @@
+{"timestamp": "2023-10-10T13:55:36Z", "level": "ERROR", "src_ip": "185.220.101.47", "dst_ip": "10.0.0.1", "message": "Brute force attempt detected", "user": "root", "event": "auth_failure"}
+{"timestamp": "2023-10-10T13:56:00Z", "level": "WARN", "src_ip": "45.33.32.156", "message": "Port scan detected", "ports": [22, 80, 443, 3389], "event": "port_scan"}
+{"timestamp": "2023-10-10T14:00:00Z", "level": "INFO", "src_ip": "10.0.0.5", "message": "User login successful", "user": "jdoe", "event": "auth_success"}
+{"timestamp": "2023-10-10T14:01:00Z", "level": "CRITICAL", "src_ip": "91.108.4.11", "message": "Malware C2 communication detected", "domain": "malware-c2.example.ru", "hash": "d41d8cd98f00b204e9800998ecf8427e", "event": "c2_communication"}
+{"timestamp": "2023-10-10T14:02:00Z", "@timestamp": "2023-10-10T14:02:00.000Z", "level": "ERROR", "remote_addr": "203.0.113.99", "message": "SQL injection attempt", "url": "http://victim.example.com/page?id=1 UNION SELECT", "event": "web_attack"}
+{"timestamp": "2023-10-10T14:03:00Z", "level": "WARN", "src_ip": "77.83.247.21", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "message": "Suspicious file upload", "filename": "shell.php", "event": "file_upload"}
