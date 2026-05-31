@@ -25,6 +25,8 @@ _RE_URL = re.compile(
     r'https?://[^\s\'"<>]+',
     re.IGNORECASE
 )
+# Trailing junk chars appended to URLs (e.g. from log quoting)
+_URL_TRAIL = re.compile(r'[)\'",;>\]]+$')
 
 _RE_UA = re.compile(
     r'(?:Mozilla/[\d.]+\s*\([^)]*\)[^\'"]*|'
@@ -32,8 +34,14 @@ _RE_UA = re.compile(
     re.IGNORECASE
 )
 
-# TLDs that should be excluded as they appear in common words
-_COMMON_WORD_TLDS = {'com', 'net', 'org', 'io', 'gov', 'edu', 'mil'}
+# File extensions that are NOT domains (e.g. "shell.php", "index.html")
+_FILE_EXTENSIONS = {
+    'php', 'html', 'htm', 'asp', 'aspx', 'jsp', 'cgi', 'pl',
+    'txt', 'log', 'xml', 'json', 'csv', 'pdf', 'doc', 'docx',
+    'exe', 'dll', 'bat', 'sh', 'py', 'rb', 'js', 'ts', 'css',
+    'jpg', 'jpeg', 'png', 'gif', 'svg', 'ico', 'zip', 'tar', 'gz',
+}
+
 _MIN_DOMAIN_LEN = 4
 
 
@@ -78,7 +86,8 @@ class IOCExtractor:
             return iocs
 
         # URLs first (to avoid domain double-counting from URL text)
-        urls = set(_RE_URL.findall(text))
+        raw_urls = _RE_URL.findall(text)
+        urls = {_URL_TRAIL.sub("", u) for u in raw_urls}
         iocs.urls = urls
 
         # IPs
@@ -87,11 +96,14 @@ class IOCExtractor:
                 continue
             iocs.ips.add(ip)
 
-        # Domains (skip those already part of extracted URLs)
-        url_text = " ".join(urls)
+        # Domains (skip those already part of extracted URLs, and skip file paths)
         for domain in _RE_DOMAIN.findall(text):
             domain_lower = domain.lower()
             if len(domain_lower) < _MIN_DOMAIN_LEN:
+                continue
+            # skip if the TLD is actually a file extension (e.g. shell.php, index.html)
+            tld = domain_lower.rsplit(".", 1)[-1]
+            if tld in _FILE_EXTENSIONS:
                 continue
             # skip domains that are just part of a URL we already have
             if any(domain_lower in u.lower() for u in urls):

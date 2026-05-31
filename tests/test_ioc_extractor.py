@@ -120,6 +120,30 @@ class TestURLExtraction:
         iocs = extractor.extract("No URL here, just plain text")
         assert len(iocs.urls) == 0
 
+    def test_strips_trailing_junk_from_url(self, extractor):
+        # URLs embedded in log lines may have trailing ) or , from formatting
+        iocs = extractor.extract('see (https://example.com/path)')
+        assert "https://example.com/path" in iocs.urls
+        assert "https://example.com/path)" not in iocs.urls
+
+
+class TestDomainFalsePositives:
+    def test_php_not_extracted_as_domain(self, extractor):
+        iocs = extractor.extract('GET /shell.php HTTP/1.1')
+        assert "shell.php" not in iocs.domains
+
+    def test_html_not_extracted_as_domain(self, extractor):
+        iocs = extractor.extract('GET /index.html HTTP/1.1')
+        assert "index.html" not in iocs.domains
+
+    def test_txt_not_extracted_as_domain(self, extractor):
+        iocs = extractor.extract('GET /robots.txt HTTP/1.1')
+        assert "robots.txt" not in iocs.domains
+
+    def test_real_domain_still_extracted(self, extractor):
+        iocs = extractor.extract('connection to malware-c2.example.ru detected')
+        assert "malware-c2.example.ru" in iocs.domains
+
 
 class TestUserAgentExtraction:
     def test_extracts_mozilla_ua(self, extractor):
